@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Server - REK Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK Language</a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>HTTP Server</h1>
+        <p>REK has first-class support for building HTTP servers. The <code>http</code> module makes it easy to create web applications.</p>
+
+        <h2>Basic Server</h2>
+        <pre><code>import http
+
+let app = http.new()
+
+app.get("/", fn(req, res) {
+    res.text("Hello from REK!")
+})
+
+app.listen(3000)
+log("Server running on port 3000")</code></pre>
+
+        <h2>Routing</h2>
+        <p>Support for common HTTP methods: <code>get</code>, <code>post</code>, <code>put</code>, <code>delete</code>.</p>
+        <pre><code>app.post("/users", fn(req, res) {
+    // Handle user creation
+    res.json({ "status": "created" })
+})</code></pre>
+
+        <h2>Request Object</h2>
+        <p>The <code>req</code> object contains information about the incoming request.</p>
+        <ul>
+            <li><code>req.body</code>: The request body.</li>
+            <li><code>req.headers</code>: Map of request headers.</li>
+            <li><code>req.method</code>: HTTP method (GET, POST, etc.).</li>
+            <li><code>req.url</code>: The request URL.</li>
+        </ul>
+
+        <h2>Response Object</h2>
+        <p>The <code>res</code> object is used to send data back to the client.</p>
+        <ul>
+            <li><code>res.text(string)</code>: Send plain text.</li>
+            <li><code>res.json(object)</code>: Send a JSON response.</li>
+            <li><code>res.status(code)</code>: Set the HTTP status code (returns <code>res</code> for chaining).</li>
+        </ul>
+
+        <pre><code>app.get("/error", fn(req, res) {
+    res.status(500).text("Something went wrong")
+})</code></pre>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

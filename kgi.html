@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KGI (Foreign Functions) - REK Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK Language</a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>KGI (Foreign Function Interface)</h1>
+        <p>The <strong>Kernel Gateway Interface (KGI)</strong> allows REK to import and use libraries from other languages like Python and Node.js directly.</p>
+
+        <div class="warning">
+            <strong>Prerequisites:</strong> To use KGI, you must have the target runtime installed on your system (e.g., <code>python</code> for Python modules, <code>node</code> for Node.js modules) and available in your PATH.
+        </div>
+
+        <h2>Python Integration</h2>
+        <p>Import Python modules using the <code>py:</code> prefix.</p>
+        
+        <pre><code>import py:math
+import py:json
+
+log(math.sqrt(16)) // 4.0
+
+let data = { "name": "REK" }
+let str = json.dumps(data)
+log(str)</code></pre>
+
+        <h3>Using Third-Party Libraries</h3>
+        <p>You can use any installed pip package. For example, <code>requests</code>.</p>
+        <pre><code>import py:requests
+
+let res = requests.get("https://api.github.com")
+log("Status: " + res.status_code)</code></pre>
+
+        <h2>Node.js Integration</h2>
+        <p>Import Node.js modules using the <code>js:</code> prefix.</p>
+
+        <pre><code>import js:fs
+
+let content = fs.readFileSync("package.json", "utf8")
+log(content)</code></pre>
+
+        <h2>How it Works</h2>
+        <p>KGI spawns a child process for the target runtime and communicates via a JSON-RPC protocol over standard I/O. This means:</p>
+        <ul>
+            <li><strong>Isolation:</strong> Crashes in the foreign code won't necessarily crash the REK interpreter (though the call will fail).</li>
+            <li><strong>Performance:</strong> There is a slight overhead for serialization and IPC. Avoid calling foreign functions in tight loops if possible.</li>
+            <li><strong>Data Types:</strong> Basic types (numbers, strings, lists, maps) are automatically converted between REK and the target language.</li>
+        </ul>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

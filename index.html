@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REK Language Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK <span>Language</span></a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>Introduction & Installation</h1>
+        
+        <p>
+            Welcome to the <strong>REK Programming Language</strong> documentation. 
+            REK is a dynamic, embeddable scripting language designed for rapid development with built-in support for HTTP servers and seamless integration with other runtimes like Python and Node.js.
+        </p>
+
+        <h2>Installation</h2>
+
+        <h3>Option A: Prebuilt Binary (Recommended)</h3>
+        <p>The easiest way to get started is using the standalone executable.</p>
+        <ol>
+            <li>Download the latest <code>rek.exe</code> from the releases page.</li>
+            <li>Place it in a folder of your choice (e.g., <code>C:\REK\</code>).</li>
+            <li>Add that folder to your system's <code>PATH</code> environment variable for easy access.</li>
+        </ol>
+
+        <div class="note">
+            <strong>Verification:</strong> Open a terminal and type <code>rek --version</code>. You should see the current version printed.
+        </div>
+
+
+        <h2>Your First Program</h2>
+        <p>Create a file named <code>main.rek</code> with the following content:</p>
+        
+        <pre><code>fn main() {
+    log("Hello, REK!")
+}
+
+main()</code></pre>
+
+        <p>Run it using the CLI:</p>
+        <pre><code>rek run main.rek</code></pre>
+
+        <p>You should see <code>Hello, REK!</code> printed to the console.</p>
+
+        <div class="note">
+            Ready to dive in? Check out the <a href="usage.html">CLI Usage</a> or jump straight to the <a href="tutorial-basics.html">Crash Course</a>.
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes & OOP - REK Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK <span>Language</span></a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>Classes & Object-Oriented Programming</h1>
+        <p>REK supports class-based object-oriented programming. Classes act as blueprints for creating objects with shared methods and state.</p>
+
+        <h2>Defining a Class</h2>
+        <p>Use the <code>class</code> keyword. The <code>init</code> method is the constructor.</p>
+
+        <pre><code>class User {
+    fn init(name, email) {
+        this.name = name
+        this.email = email
+        this.active = true
+    }
+
+    fn describe() {
+        return this.name + " (" + this.email + ")"
+    }
+}</code></pre>
+
+        <h2>Creating Instances</h2>
+        <p>Use the <code>new</code> keyword to create an instance of a class.</p>
+        <pre><code>let alice = new User("Alice", "alice@example.com")
+log(alice.describe())</code></pre>
+
+        <h2>The <code>this</code> Keyword</h2>
+        <p>Inside methods, <code>this</code> refers to the current instance. You can use it to access or modify properties.</p>
+
+        <h2>Inheritance</h2>
+        <p>REK supports single inheritance using the <code>&lt;</code> symbol.</p>
+
+        <pre><code>class Admin &lt; User {
+    fn init(name, email, level) {
+        super.init(name, email)
+        this.level = level
+    }
+
+    fn deleteUser(user) {
+        log("Deleting " + user.name)
+    }
+}
+
+let admin = new Admin("Bob", "bob@admin.com", "super")
+admin.describe() // Inherited method
+admin.deleteUser(alice)</code></pre>
+
+        <div class="note">
+            <strong>Note:</strong> REK uses a prototype-based approach under the hood, similar to other dynamic languages, but exposes a familiar class syntax.
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

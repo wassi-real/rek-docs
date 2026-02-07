@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLI Usage - REK Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK Language</a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>Command Line Interface</h1>
+        <p>The <code>rek</code> CLI is your main tool for managing projects, running code, and handling dependencies.</p>
+
+        <h2>Running Code</h2>
+        <p>To execute a REK script, use the <code>run</code> command:</p>
+        <pre><code>rek run filename.rek</code></pre>
+        <p>If you don't provide a filename, REK will attempt to run <code>main.rek</code> by default.</p>
+
+        <h2>Project Management</h2>
+        
+        <h3>Initialize a Project</h3>
+        <p>Create a new project with a <code>kloset.toml</code> configuration file:</p>
+        <pre><code>rek init --name my-project</code></pre>
+        
+        <h3>Managing Dependencies</h3>
+        <p>REK uses <strong>Kloset</strong> as its package manager. You can add or remove dependencies easily.</p>
+        
+        <p><strong>Add a dependency:</strong></p>
+        <pre><code>rek add http</code></pre>
+        
+        <p><strong>Remove a dependency:</strong></p>
+        <pre><code>rek remove http</code></pre>
+
+        <p><strong>Install dependencies:</strong></p>
+        <p>If you clone a project, install all dependencies listed in <code>kloset.toml</code>:</p>
+        <pre><code>rek install</code></pre>
+
+        <h2>Other Commands</h2>
+        <ul>
+            <li><code>rek --version</code>: Display the current version.</li>
+            <li><code>rek --help</code>: Show help information for commands.</li>
+        </ul>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

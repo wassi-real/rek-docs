@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basics - REK Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK <span>Language</span></a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>Basics & Types</h1>
+        <p>This guide covers the fundamental building blocks of the REK language. REK is dynamically typed, meaning you don't need to specify types when declaring variables.</p>
+
+        <h2>Variables</h2>
+        <p>Use <code>let</code> for mutable variables and <code>const</code> for constants.</p>
+
+        <pre><code>let name = "REK"
+name = "REK Language" // Valid
+
+const pi = 3.14159
+// pi = 3.14 // Error: Cannot assign to constant</code></pre>
+
+        <h2>Data Types</h2>
+        
+        <h3>Primitives</h3>
+        <ul>
+            <li><strong>Number</strong>: Floats and Integers (e.g., <code>42</code>, <code>3.14</code>).</li>
+            <li><strong>String</strong>: Double-quoted text (e.g., <code>"Hello"</code>).</li>
+            <li><strong>Boolean</strong>: <code>true</code> or <code>false</code>.</li>
+            <li><strong>Null</strong>: Represents absence of value <code>null</code>.</li>
+        </ul>
+
+        <h3>Lists</h3>
+        <p>Ordered collections of values. Lists can hold mixed types.</p>
+        <pre><code>let items = [1, "two", true]
+log(items[0]) // 1
+items[1] = "three"</code></pre>
+
+        <h3>Maps</h3>
+        <p>Key-value pairs. Keys are strings.</p>
+        <pre><code>let user = {
+    "name": "Alice",
+    "age": 30,
+    "isAdmin": true
+}
+
+log(user["name"]) // Alice
+user["role"] = "Editor" // Add new field</code></pre>
+
+        <h2>Control Flow</h2>
+
+        <h3>If / Else</h3>
+        <p>Conditional execution with <code>if</code>, <code>elif</code>, and <code>else</code>.</p>
+        <pre><code>let score = 85
+
+if score &gt;= 90 {
+    log("A")
+} elif score &gt;= 80 {
+    log("B")
+} else {
+    log("Try again")
+}</code></pre>
+
+        <h3>While Loops</h3>
+        <p>Repeat code while a condition is true.</p>
+        <pre><code>let count = 0
+while count &lt; 5 {
+    log(count)
+    count = count + 1
+}</code></pre>
+
+        <h3>For Loops</h3>
+        <p>Iterate over lists.</p>
+        <pre><code>let colors = ["red", "green", "blue"]
+
+for color in colors {
+    log(color)
+}</code></pre>
+
+        <h2>Comments</h2>
+        <p>Use <code>//</code> for single-line comments.</p>
+        <pre><code>// This is a comment
+let x = 10 // Inline comment</code></pre>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

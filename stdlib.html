@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standard Library - REK Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+    <div id="overlay" class="overlay"></div>
+    <nav class="sidebar">
+        <a href="index.html" class="brand">REK Language</a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="index.html" class="nav-link">Installation</a>
+            <a href="usage.html" class="nav-link">CLI Usage</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Crash Course</div>
+            <a href="tutorial-basics.html" class="nav-link">Basics & Types</a>
+            <a href="tutorial-functions.html" class="nav-link">Functions</a>
+            <a href="tutorial-classes.html" class="nav-link">Classes & OOP</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Standard Library</div>
+            <a href="stdlib.html" class="nav-link">Modules Overview</a>
+            <a href="http.html" class="nav-link">HTTP Server</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="kgi.html" class="nav-link">KGI (Foreign Functions)</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1>Standard Library Overview</h1>
+        <p>REK comes with a focused standard library for common tasks. Import modules using the <code>import</code> keyword.</p>
+
+        <h2>File System (fs)</h2>
+        <p>Read and write files.</p>
+        <pre><code>import fs
+
+// Reading a file
+let content = fs.read_to_string("data.txt")
+log(content)
+
+// Writing to a file
+fs.write_string("output.txt", "Hello World")</code></pre>
+
+        <h2>Time</h2>
+        <p>Utilities for time and duration.</p>
+        <pre><code>import time
+
+let start = time.now()
+// Do some work...
+let end = time.now()
+log("Duration: " + (end - start))
+
+time.sleep(1000) // Sleep for 1 second (milliseconds)</code></pre>
+
+        <h2>Environment (env)</h2>
+        <p>Access environment variables and command line arguments.</p>
+        <pre><code>import env
+
+let path = env.get("PATH")
+log(path)
+
+// Setting a variable
+env.set("MY_VAR", "123")</code></pre>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
