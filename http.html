@@ -47,7 +47,7 @@
 let app = http.new()
 
 app.get("/", fn(req, res) {
-    res.text("Hello from REK!")
+    res.send("Hello from REK!")
 })
 
 app.listen(3000)
@@ -72,13 +72,13 @@ log("Server running on port 3000")</code></pre>
         <h2>Response Object</h2>
         <p>The <code>res</code> object is used to send data back to the client.</p>
         <ul>
-            <li><code>res.text(string)</code>: Send plain text.</li>
+            <li><code>res.send(string)</code>: Send a response (text or data).</li>
             <li><code>res.json(object)</code>: Send a JSON response.</li>
             <li><code>res.status(code)</code>: Set the HTTP status code (returns <code>res</code> for chaining).</li>
         </ul>
 
         <pre><code>app.get("/error", fn(req, res) {
-    res.status(500).text("Something went wrong")
+    res.status(500).send("Something went wrong")
 })</code></pre>
 
     </main>
